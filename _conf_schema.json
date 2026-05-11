@@ -40,5 +40,11 @@
     "type": "bool",
     "hint": "是否使用 LLM 对指令进行语义安全评估（识别隐晦的危险行为）。",
     "default": true
+  },
+  "show_llm_execution_detail": {
+    "description": "是否显示 LLM 执行命令的中间过程",
+    "type": "bool",
+    "hint": "设为 true 时，LLM 每次调用 shell 工具都会向聊天发送执行详情；设为 false 时，仅将结果返回给 LLM，不再额外发送中间消息，回复更简洁。",
+    "default": true
   }
 }

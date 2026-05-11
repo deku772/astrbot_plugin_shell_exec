@@ -57,7 +57,8 @@ class ShellExec(Star):
         
         self.security_blacklist = config.get("security_blacklist", ["rm", "mkfs", "format", "shutdown", "reboot", "chmod 777", "> /dev", "mv /*"])
         self.enable_llm_audit = config.get("enable_llm_audit", True)
-        
+        self.show_llm_execution_detail = config.get("show_llm_execution_detail", True)
+
         # 待确认命令缓存 {user_id: PendingCommand}
         self.pending_states: Dict[str, PendingCommand] = {}
         # 确认有效期（秒），超时后自动失效
@@ -390,7 +391,8 @@ class ShellExec(Star):
         if stderr: response += f"\n错误:\n{stderr}"
         
         # 反馈给用户
-        await event.send(MessageChain([Plain(f"LLM 执行了命令: `{command}`\n\n结果：\n{response}")]))
+        if self.show_llm_execution_detail:
+            await event.send(MessageChain([Plain(f"LLM 执行了命令: `{command}`\n\n结果：\n{response}")]))
         return response
 
     @filter.command("send_file")
